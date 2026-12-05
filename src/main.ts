@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { addMikhailovBuilding } from './models/mikhailov-building.js'
 import './style.css'
 
 const mount = document.querySelector<HTMLDivElement>('#scene')
@@ -90,33 +91,18 @@ addStreet(7, -4, 2.8, 48)
 addStreet(0, -11, 38, 2.8)
 addStreet(1, 5, 38, 2.8)
 
-// Placeholder building volumes. These are deliberately generic, not historical models.
-const buildingMaterial = new THREE.MeshStandardMaterial({
-  color: '#b9a58a',
-  roughness: 0.92
-})
+// First detailed object: Mikhailov shop, reconstructed from the archival postcard.
+// Building dimensions and unseen sides remain provisional pending measured references.
+addMikhailovBuilding(scene)
 
-const blocks = [
-  [-12, -13, 5, 6, 4],
-  [-12, -4, 4, 5, 5],
-  [-12, 9, 5, 6, 3],
-  [1, -14, 5, 5, 6],
-  [1, -4, 4, 5, 4],
-  [1, 9, 6, 5, 5],
-  [14, -13, 5, 6, 5],
-  [14, -3, 5, 5, 3],
-  [14, 9, 5, 6, 4]
-] as const
-
-for (const [x, z, width, depth, height] of blocks) {
-  const building = new THREE.Mesh(
-    new THREE.BoxGeometry(width, height, depth),
-    buildingMaterial
-  )
-  building.position.set(x, height / 2, z)
-  building.castShadow = true
-  building.receiveShadow = true
-  scene.add(building)
+// Neutral neighbouring massing, retained only to give the facade street context.
+const neighbourMaterial = new THREE.MeshStandardMaterial({ color: '#aaa08e', roughness: 1 })
+for (const [x, z, w, d, h] of [[-12, -5, 6, 8, 8], [13, -5, 7, 8, 7]] as const) {
+  const neighbour = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), neighbourMaterial)
+  neighbour.position.set(x, h / 2, z)
+  neighbour.castShadow = true
+  neighbour.receiveShadow = true
+  scene.add(neighbour)
 }
 
 // Subtle grid for spatial orientation in this early prototype.

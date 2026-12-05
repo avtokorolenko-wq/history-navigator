@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101923" />
+    <meta name="description" content="Интерактивный 3D-мир истории. Первый исследовательский макет — Воронеж, 1899 год." />
+    <title>History Navigator — Воронеж, 1899</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">HN</span>
+          <div>
+            <strong>HISTORY NAVIGATOR</strong>
+            <span class="brand-subtitle">Путешествие сквозь время</span>
+          </div>
+        </div>
+        <div class="era-tag">ИССЛЕДОВАТЕЛЬСКИЙ МАКЕТ</div>
+      </header>
+
+      <main>
+        <section class="scene-heading">
+          <p class="eyebrow">ПЕРВЫЙ ПИЛОТ · ЧЕРНОЗЕМЬЕ</p>
+          <h1>Воронеж <span>1899</span></h1>
+          <p class="scene-description">Техническая 3D-сцена. Исторические объекты будут добавляться после проверки источников.</p>
+        </section>
+
+        <div class="scene-frame">
+          <div id="scene" aria-label="Интерактивная трёхмерная сцена"></div>
+          <div class="scene-hint">Перетаскивайте для вращения · Колесо или щипок для масштаба</div>
+          <div class="scene-compass" aria-hidden="true">N</div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span>HISTORY NAVIGATOR</span>
+        <span>Фаза 0 · Технический макет</span>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

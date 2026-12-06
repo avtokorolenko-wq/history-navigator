@@ -48,7 +48,8 @@ shop_piers = box(0.28, 0.42, 3.25, at=(-8.2, -4.62, 1.8))
 // Central raised attic/fronton. Its exact profile needs photographic tracing.
 attic = box(4.2, 0.85, 1.35, at=(0, -4.25, 12.45))
   | mat("fronton_brick", color=(0.50, 0.22, 0.15), roughness=0.92)
-fronton_crown = cone(2.25, 0.0, 1.25, at=(0, -4.3, 13.05))
+fronton_crown = cone(2.25, 0.0, 1.25)
+  | move(0, -4.3, 13.05)
   | mat("fronton_crown_brick", color=(0.50, 0.22, 0.15), roughness=0.92)
 
 // Roof balustrade represented by a low rail and repeated balusters.
@@ -66,8 +67,9 @@ balusters = cyl(0.09, 0.72, segs=10, at=(-6.0, -4.25, 12.72))
 // A simple dome mass to test curved primitives; final dome profile will be traced.
 dome_base = cyl(1.05, 0.32, segs=24, at=(4.5, -4.1, 12.5))
   | mat("dome_base", color=(0.56, 0.48, 0.37), roughness=0.82)
-dome = sphere(0.95, at=(4.5, -4.1, 13.0))
+dome = sphere(0.95)
   | scale(1.0, 0.72, 0.72)
+  | move(4.5, -4.1, 13.0)
   | mat("aged_metal_dome", color=(0.34, 0.36, 0.34), metallic=0.55, roughness=0.48)
 
 // One projecting balcony slab and a plain railing blockout.

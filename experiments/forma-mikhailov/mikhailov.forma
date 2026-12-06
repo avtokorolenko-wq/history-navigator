@@ -1,0 +1,77 @@
+// Forma experiment: Mikhailov shop facade blockout
+// Units are metres. Z is up; the street-facing facade is at negative Y.
+// Dimensions are provisional and are NOT measured historical dimensions.
+// This is a geometry-engine test, not a documentary reconstruction.
+
+units("m")
+
+// Main masonry volume. Recesses are cut into the street-facing side.
+building = box(18, 9, 12, at=(0, 0, 6))
+  | cut(box(1.15, 1.2, 1.9), at=[
+      (-7.2, -4.0, 6.3), (-4.8, -4.0, 6.3), (-2.4, -4.0, 6.3),
+      ( 0.0, -4.0, 6.3), ( 2.4, -4.0, 6.3), ( 4.8, -4.0, 6.3),
+      ( 7.2, -4.0, 6.3),
+      (-7.2, -4.0, 9.4), (-4.8, -4.0, 9.4), (-2.4, -4.0, 9.4),
+      ( 0.0, -4.0, 9.4), ( 2.4, -4.0, 9.4), ( 4.8, -4.0, 9.4),
+      ( 7.2, -4.0, 9.4)
+    ])
+  | mat("aged_red_brick", color=(0.48, 0.20, 0.13), roughness=0.94)
+
+// Dark window panes sit just inside the recessed openings.
+window_glass = box(0.88, 0.10, 1.62, at=(-7.2, -3.53, 6.3))
+  | add(box(0.88, 0.10, 1.62), at=[
+      (-4.8, -3.53, 6.3), (-2.4, -3.53, 6.3), (0.0, -3.53, 6.3),
+      (2.4, -3.53, 6.3), (4.8, -3.53, 6.3), (7.2, -3.53, 6.3),
+      (-7.2, -3.53, 9.4), (-4.8, -3.53, 9.4), (-2.4, -3.53, 9.4),
+      (0.0, -3.53, 9.4), (2.4, -3.53, 9.4), (4.8, -3.53, 9.4),
+      (7.2, -3.53, 9.4)
+    ])
+  | mat("dark_window_glass", color=(0.12, 0.19, 0.20), roughness=0.22, metallic=0.12)
+
+// Stone-coloured horizontal string courses and cornices.
+lower_cornice = box(18.5, 0.48, 0.32, at=(0, -4.58, 4.25))
+  | mat("pale_cut_stone", color=(0.63, 0.55, 0.43), roughness=0.82)
+upper_cornice = box(18.5, 0.48, 0.30, at=(0, -4.58, 7.85))
+  | mat("pale_cut_stone", color=(0.63, 0.55, 0.43), roughness=0.82)
+roof_cornice = box(18.5, 0.55, 0.38, at=(0, -4.52, 11.75))
+  | mat("pale_cut_stone", color=(0.63, 0.55, 0.43), roughness=0.82)
+
+// Ground-floor shopfront glazing and piers: a simplified first pass.
+shop_glass = box(2.0, 0.12, 2.65, at=(-6.0, -4.58, 1.75))
+  | add(box(2.0, 0.12, 2.65), at=[(-2.0, -4.58, 1.75), (2.0, -4.58, 1.75), (6.0, -4.58, 1.75)])
+  | mat("shopfront_glass", color=(0.16, 0.22, 0.22), roughness=0.18, metallic=0.08)
+
+shop_piers = box(0.28, 0.42, 3.25, at=(-8.2, -4.62, 1.8))
+  | add(box(0.28, 0.42, 3.25), at=[(-3.9, -4.62, 1.8), (0.4, -4.62, 1.8), (4.7, -4.62, 1.8), (8.2, -4.62, 1.8)])
+  | mat("stone_shop_piers", color=(0.58, 0.48, 0.37), roughness=0.88)
+
+// Central raised attic/fronton. Its exact profile needs photographic tracing.
+attic = box(4.2, 0.85, 1.35, at=(0, -4.25, 12.45))
+  | mat("fronton_brick", color=(0.50, 0.22, 0.15), roughness=0.92)
+fronton_crown = cone(2.25, 0.0, 1.25, at=(0, -4.3, 13.05))
+  | mat("fronton_crown_brick", color=(0.50, 0.22, 0.15), roughness=0.92)
+
+// Roof balustrade represented by a low rail and repeated balusters.
+balustrade_rail = box(12.5, 0.32, 0.22, at=(0, -4.25, 12.35))
+  | mat("painted_stone", color=(0.68, 0.61, 0.50), roughness=0.85)
+balusters = cyl(0.09, 0.72, segs=10, at=(-6.0, -4.25, 12.72))
+  | add(cyl(0.09, 0.72, segs=10), at=[
+      (-5.0,-4.25,12.72),(-4.0,-4.25,12.72),(-3.0,-4.25,12.72),
+      (-2.0,-4.25,12.72),(-1.0,-4.25,12.72),(0.0,-4.25,12.72),
+      (1.0,-4.25,12.72),(2.0,-4.25,12.72),(3.0,-4.25,12.72),
+      (4.0,-4.25,12.72),(5.0,-4.25,12.72),(6.0,-4.25,12.72)
+    ])
+  | mat("baluster_stone", color=(0.68, 0.61, 0.50), roughness=0.85)
+
+// A simple dome mass to test curved primitives; final dome profile will be traced.
+dome_base = cyl(1.05, 0.32, segs=24, at=(4.5, -4.1, 12.5))
+  | mat("dome_base", color=(0.56, 0.48, 0.37), roughness=0.82)
+dome = sphere(0.95, at=(4.5, -4.1, 13.0))
+  | scale(1.0, 0.72, 0.72)
+  | mat("aged_metal_dome", color=(0.34, 0.36, 0.34), metallic=0.55, roughness=0.48)
+
+// One projecting balcony slab and a plain railing blockout.
+balcony_slab = box(5.0, 0.75, 0.18, at=(-2.5, -5.0, 8.05))
+  | mat("balcony_iron_dark", color=(0.12, 0.12, 0.11), metallic=0.65, roughness=0.55)
+balcony_rail = box(5.0, 0.10, 0.85, at=(-2.5, -5.25, 8.55))
+  | mat("balcony_iron_rail", color=(0.12, 0.12, 0.11), metallic=0.7, roughness=0.5)
